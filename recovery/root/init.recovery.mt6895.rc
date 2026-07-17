@@ -6,9 +6,12 @@ on init
     setprop sys.usb.controller "11201000.usb0"
     setprop sys.usb.ffs.aio_compat 1
     export LD_LIBRARY_PATH /vendor/lib64:/vendor/lib:/system/lib64:/system/lib:/sbin
-    mkdir /mnt/vendor/persist/mcRegistry
     mkdir /mnt/vendor/persist
     mount ext4 /dev/block/by-name/persist /mnt/vendor/persist rw
+    symlink /mnt/vendor/persist /persist
+    mkdir /mnt/vendor/persist/mcRegistry 0770 system system
+    chown system system /mnt/vendor/persist/mcRegistry
+    chmod 0770 /mnt/vendor/persist/mcRegistry
     setprop crypto.ready 1
 
 on fs
@@ -78,14 +81,16 @@ service wait_for_keymaster /system/bin/wait_for_keymaster
 
 service vendor.gatekeeper-1-0 /system/bin/android.hardware.gatekeeper@1.0-service
     interface android.hardware.gatekeeper@1.0::IGatekeeper default
-    user root
-    group root
+    class hal
+    user system
+    group system
     disabled
     seclabel u:r:recovery:s0
 
 service vendor.keymint-trustonic /system/bin/android.hardware.security.keymint-service.trustonic
     class early_hal
-    user nobody
+    user system
+    group system
     seclabel u:r:recovery:s0
 
 on property:crypto.ready=1

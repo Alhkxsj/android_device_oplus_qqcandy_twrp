@@ -24,6 +24,6 @@ $(call inherit-product, $(DEVICE_PATH)/OrangeFox.mk)
 # Device identifier
 PRODUCT_DEVICE := qqcandy
 PRODUCT_NAME := twrp_qqcandy
-PRODUCT_BRAND := OPLUS
+PRODUCT_BRAND := OnePlus
 PRODUCT_MODEL := OnePlus Ace Race
-PRODUCT_MANUFACTURER := OPLUS
+PRODUCT_MANUFACTURER := OnePlus

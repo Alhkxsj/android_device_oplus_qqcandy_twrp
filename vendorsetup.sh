@@ -1,1 +1,1 @@
-add_lunch_combo twrp_qqcandy-eng
+# Lunch combos are declared in AndroidProducts.mk.

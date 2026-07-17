@@ -76,6 +76,6 @@
 /odmdtbo                  emmc      /dev/block/by-name/odmdtbo             flags=display=odmdtbo
 /dtbo                     emmc      /dev/block/by-name/dtbo                flags=display=dtbo
 /otp                      emmc      /dev/block/by-name/otp                 flags=display=otp
-/external_sd              vfat      /dev/block/mmcblk0p1                   flags=display=external_sd
+#/external_sd             vfat      /dev/block/mmcblk0p1                   flags=display=external_sd
 /vbmeta                   emmc      /dev/block/by-name/vbmeta              flags=display=vbmeta
 /reserve2                 emmc      /dev/block/by-name/reserve2            flags=display=reserve2
